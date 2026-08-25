@@ -38,10 +38,10 @@ def run_buyer_beat(progress_file, recipient_email):
             "travel_class": "Air-Conditioned Parlor (AC Parlor)",
             "route": "Karachi to Lahore",
             "timings": "06:00 AM to 11:00 PM",
-            "ticket_price": "Rs: 15,000",
+            "ticket_price": "Rs. 15,000",
             "meals": "Free breakfast, lunch, and tea in evening",
             "extra_restaurant_service": False,
-            "accumulated_cost_usd": 0.0,
+            "accumulated_cost_rs": 0.0,
             "boy_email": None,
             "girl_email": recipient_email,
             "thread_id": None,
@@ -73,18 +73,18 @@ def run_buyer_beat(progress_file, recipient_email):
 
     # 1. INITIATED -> Send Railway Booking Brief
     if status == 'INITIATED':
-        print("Drafting GIAIC Pakistan Railway booking brief #PKR-SHALIMAR-5503...")
+        print("Drafting Pakistan Railway booking brief #PKR-SHALIMAR-5503...")
         
         draft_body = (
             f"Dear Shalimar Express Ticketing Team,\n\n"
-            f"Please find GIAIC's Pakistan Railway booking request (ID: PKR-SHALIMAR-5503):\n"
+            f"Please find our Pakistan Railway booking request (ID: PKR-SHALIMAR-5503):\n"
             f"- Passenger Name: Zia Khan\n"
             f"- Train Name: Shalimar Express\n"
             f"- Travel Class: Air-Conditioned Parlor (AC Parlor)\n"
             f"- Route: Karachi to Lahore (06:00 AM to 11:00 PM)\n"
             f"- Meals Included: Free breakfast, lunch, and tea in evening\n"
-            f"- Base Ticket Price: Rs: 15,000\n\n"
-            f"Please verify seat availability and let us know GIAIC's active booking trace parameters.\n\n"
+            f"- Base Ticket Price: Rs. 15,000\n\n"
+            f"Please verify seat availability and let us know our active booking trace parameters.\n\n"
             f"Sincerely,\n"
             f"Zia Khan\n"
             f"Shalimar Express Passenger"
@@ -181,7 +181,7 @@ def run_buyer_beat(progress_file, recipient_email):
             
             signature_body = (
                 f"Dear Shalimar Express Ticketing Team,\\n\\n"
-                f"Thank you for the final Shalimar Express premium ticket and for GIAIC's secure budget checkpoint backup.\\n\\n"
+                f"Thank you for the final Shalimar Express premium ticket and for our secure budget checkpoint backup.\\n\\n"
                 f"I_AGREE.\\n\\n"
                 f"Best regards,\\n"
                 f"Zia Khan\\n"
@@ -203,7 +203,7 @@ def run_buyer_beat(progress_file, recipient_email):
             
             holding_body = (
                 f"Dear Shalimar Express Ticketing Team,\\n\\n"
-                f"Thank you for the update. We acknowledge that our AC Parlor ticketing trace for Rs: 15,000 has been logged to 'observability_trace.json' and is escalated to GIAIC's Senior Station Master.\\n\\n"
+                f"Thank you for the update. We acknowledge that our AC Parlor ticketing trace for Rs. 15,000 has been logged to 'observability_trace.json' and is escalated to the Senior Station Master.\\n\\n"
                 f"We are standing by and await manual budget closing directly.\\n\\n"
                 f"Sincerely,\\n"
                 f"Zia Khan\\n"

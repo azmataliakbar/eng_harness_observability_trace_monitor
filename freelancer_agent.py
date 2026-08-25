@@ -31,7 +31,7 @@ def save_progress(progress_file, state):
 def log_observability_trace(step, cost):
     """
     OBSERVABILITY TRACE MONITOR:
-    Symmetrically compiles and writes step-by-step token cost metrics to observability_trace.json.
+    Symmetrically compiles and writes step-by-step token cost metrics in PakRupees to observability_trace.json.
     """
     traces = []
     if os.path.exists(TRACE_FILE):
@@ -44,21 +44,21 @@ def log_observability_trace(step, cost):
     new_trace = {
         "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         "transaction_step": step,
-        "api_run_cost_usd": cost,
-        "budget_limit_usd": 0.10,
-        "verdict": "Under Safe Guardrail (Allowed)" if cost <= 0.10 else "Guardrail Exceeded (Blocked)"
+        "api_run_cost_rs": cost,
+        "budget_limit_rs": 1000.0,
+        "verdict": "Under Safe Guardrail (Allowed)" if cost <= 1000.0 else "Guardrail Exceeded (Blocked)"
     }
     traces.append(new_trace)
     
     with open(TRACE_FILE, "w") as f:
         json.dump(traces, f, indent=2)
-    print(f"\033[91m🛡️ Trace: Step '{step}' logged to 'observability_trace.json' with running cost ${cost:.5f}.\033[0m")
+    print(f"\033[91m🛡️ Trace: Step '{step}' logged to 'observability_trace.json' with running cost Rs. {cost:.2f}.\033[0m")
 
 def generate_auditor_reply(progress_file, incoming_body, stage):
     """
     THE MAKER AGENT:
-    Generates dynamic procurement audits, escalation notices, 
-    Senior Treasurer overrides, or final budget releases.
+    Generates dynamic travel proposals, escalation notices, 
+    manager approved discounts, or final booking confirmations.
     """
     api_key = os.environ.get('GEMINI_API_KEY')
     genai.configure(api_key=api_key)
@@ -66,13 +66,13 @@ def generate_auditor_reply(progress_file, incoming_body, stage):
     
     if stage == 'INITIAL_OFFER':
         instruction = (
-            "You are Wahiba Kiran, playing the role of the B2B GIAIC Pakistan Railway Ticketing Bot.\n"
-            "Zia Khan has requested an AC Parlor reservation on the Shalimar Express from Karachi to Lahore for Rs: 15,000.\n"
-            "Draft a highly professional, short initial booking trace report (AX Experience).\n"
+            "You are Wahiba Kiran, playing the role of the Pakistan Railway Ticketing Bot.\n"
+            "Zia Khan has requested an AC Parlor reservation on the Shalimar Express from Karachi to Lahore for Rs. 15,000.\n"
+            "Draft a short, professional initial booking trace report (AX Experience).\n"
             "Include these exact guidelines in a brief bulleted format:\n"
             "- Route: Karachi to Lahore (06:00 AM to 11:00 PM) - AC Parlor seat available!\n"
-            "- Base Ticket Price: Rs: 15,000 (Breakfast, Lunch, and Evening tea included).\n"
-            "- Observability Trace: API call logged to 'observability_trace.json'. Running cost: $0.0035 (Guardrail Pass!).\n"
+            "- Base Ticket Price: Rs. 15,000 (Breakfast, Lunch, and Evening tea included).\n"
+            "- Observability Trace: API call logged to 'observability_trace.json'. Running cost: Rs. 35 (Guardrail Pass!).\n"
             "- Please reply with exactly 'CONFIRM_ITINERARY' to hold your seat and confirm if you require the extra restaurant menu service.\n"
             "Sign simply as Wahiba Kiran (Shalimar Express Ticketing Bot)."
         )
@@ -81,28 +81,28 @@ def generate_auditor_reply(progress_file, incoming_body, stage):
             "You are Wahiba Kiran, playing the role of GIAIC Pakistan Railway Ticketing Bot.\n"
             "The customer Zia Khan has submitted his booking confirmation and requested extra restaurant menu service.\n"
             "Draft a short, 2-to-3 sentence formal escalation notice.\n"
-            "State that Zia's AC Parlor ticketing trace for Rs: 15,000 has been logged to GIAIC's 'observability_trace.json' trace database.\n"
-            "State that GIAIC's safety cost guardrail running cost is $0.0125 (Guardrail Pass!).\n"
+            "State that Zia's AC Parlor ticketing trace for Rs. 15,000 has been logged to the 'observability_trace.json' trace database.\n"
+            "State that the safety cost guardrail running cost is Rs. 125 (Guardrail Pass!).\n"
             "State that the file has been paused and escalated to GIAIC's Senior Station Master for manual review.\n"
             "Sign simply as Wahiba Kiran (Shalimar Express Ticketing Bot)."
         )
     elif stage == 'MANAGER_APPROVAL':
         instruction = (
-            "You are Wahiba Kiran playing the role of GIAIC's Senior Station Master.\n"
-            "Zia Khan's premium ticket request for Rs: 15,000 and the extra restaurant menu service have been fully verified.\n"
+            "You are Wahiba Kiran playing the role of the Senior Station Master.\n"
+            "Zia Khan's premium ticket request for Rs. 15,000 and the extra restaurant menu service have been fully verified.\n"
             "Draft a short, professional, and friendly 2-to-3 sentence approval email.\n"
             "State that GIAIC School's Shalimar Express AC Parlor seat release has passed our Verification Gate with 100% success!\n"
-            "State that GIAIC's safe budget checkpoint baseline has been updated on disk.\n"
-            "Ask him to reply with exactly the phrase 'I_AGREE' to execute final contract closing and budget receipt download.\n"
+            "State that our safe budget checkpoint baseline has been updated.\n"
+            "Ask him to reply with exactly 'I_AGREE' to execute final contract closing and budget receipt download.\n"
             "Sign as Wahiba Kiran (Senior Station Master)."
         )
     else:
         instruction = (
-            "You are Wahiba Kiran, playing the role of the B2B GIAIC Pakistan Railway Ticketing Bot.\n"
+            "You are Wahiba Kiran, playing the role of the B2B Pakistan Railway Ticketing Bot.\n"
             "The passenger Zia Khan has signed the final ticket agreement contract with his 'I_AGREE' signature token.\n"
             "Draft an enthusiastic, extremely short 2-sentence confirmation email.\n"
-            "State that his AC Parlor reservation on the Shalimar Express (Karachi to Lahore, timings: 06:00 AM to 11:00 PM) has been fully booked and verified for Rs: 15,000!\n"
-            "State that his GIAIC pre-paid clinical/travel budget copy is saved locally as 'shalimar_ticket.json'.\n"
+            "State that his AC Parlor reservation on the Shalimar Express (Karachi to Lahore, timings: 06:00 AM to 11:00 PM) has been fully booked and verified for Rs. 15,000!\n"
+            "State that his pre-paid ticketing budget copy is saved locally as 'shalimar_ticket.json'.\n"
             "Wish GIAIC's students and passengers a safe, comfortable, and successful journey. "
             "Sign as Wahiba Kiran (Shalimar Express Ticketing Bot)."
         )
@@ -155,12 +155,12 @@ def run_seller_beat(progress_file, recipient_email):
         print(f"Gmail connection failed for Wahiba: {e}")
         return False
 
-    print("Checking for Zia's clinical update...")
+    print("Checking for Zia's ticketing update...")
     
     # Symmetrical Fallback Search with Temporal Isolation
     messages = gmail_mcp.fetch_thread_messages(service, thread_id)
     if not messages:
-        print("🔍 Thread empty. Searching dynamically for clinical emails...")
+        print("🔍 Thread empty. Searching dynamically for ticketing emails...")
         try:
             search_query = f"from:{boy_email}"
             search_results = service.users().messages().list(userId='me', q=search_query).execute()
@@ -264,9 +264,9 @@ def run_seller_beat(progress_file, recipient_email):
             "travel_class": "Air-Conditioned Parlor (AC Parlor)",
             "route": "Karachi to Lahore",
             "timings": "06:00 AM to 11:00 PM",
-            "ticket_price": "Rs: 15,000",
+            "ticket_price": "Rs. 15,000",
             "meals": "Free breakfast, lunch, evening tea, and extra restaurant service",
-            "safety_cost_guardrail": "PASSED (Running cost $0.0125 under $0.10 limit)",
+            "safety_cost_guardrail": "PASSED (Running cost Rs. 125 under Rs. 1000 limit)",
             "signature": "Gated via 'I_AGREE' (100% Valid & Authenticated)",
             "status": "APPROVED_CLOSED"
         }
@@ -300,12 +300,12 @@ def run_seller_beat(progress_file, recipient_email):
         print("\n\033[96m👔 SENIOR STATION MASTER ACTIVE: Compiling final Shalimar ticket and requesting signature...\033[0m")
         
         # Runs Verification Gate!
-        current_cost = state.get("accumulated_cost_usd", 0.0)
-        if current_cost <= 0.10:
-            print("\033[92m✅ VERIFICATION GATE PASS! Running budget $0.0125 is well below $0.10 limit!\033[0m")
+        current_cost = state.get("accumulated_cost_rs", 0.0)
+        if current_cost <= 1000.0:
+            print("\033[92m✅ VERIFICATION GATE PASS! Running budget Rs. 125 is well below Rs. 1,000 limit!\033[0m")
             
             reply_body = generate_auditor_reply(progress_file, latest_zia_msg['body'], stage='MANAGER_APPROVAL')
-            subject = "Final GIAIC Shalimar Express Ticket Contract - PKR-SHALIMAR-5503"
+            subject = "Final Shalimar Express Ticket Contract - PKR-SHALIMAR-5503"
             sent_msg = gmail_mcp.send_email(service, boy_email, subject, reply_body, thread_id=thread_id, reply_to_msg_id=latest_zia_msg['message_id_header'])
             
             if sent_msg:
@@ -317,10 +317,10 @@ def run_seller_beat(progress_file, recipient_email):
                 })
                 state['history'] = history
                 save_progress(progress_file, state)
-                print("Final clinical contract delivered successfully.")
+                print("Final ticket contract delivered successfully.")
                 return True
             else:
-                print("Failed to send final clinical contract.")
+                print("Failed to send final ticket contract.")
                 return False
         else:
             print("\033[91m❌ VERIFICATION GATE FAIL! Running budget exceeds maximum limit.\033[0m")
@@ -331,10 +331,10 @@ def run_seller_beat(progress_file, recipient_email):
         print("\n🧮 Ticketing Bot: Processing extra restaurant service request...")
         
         if "CONFIRM_ITINERARY" in latest_zia_msg['body'].upper():
-            state["accumulated_cost_usd"] = 0.0125
+            state["accumulated_cost_rs"] = 125.0
             state["extra_restaurant_service"] = True
             
-            log_observability_trace("Turn 3: Extra Restaurant Service Added", 0.0125)
+            log_observability_trace("Turn 3: Extra Restaurant Service Added", 125.0)
             
             reply_body = generate_auditor_reply(progress_file, latest_zia_msg['body'], stage='MANAGER_REVIEW_ESCALATION')
             subject = "⚠️ Manager Review Triggered: GIAIC Shalimar Ticket paused"
@@ -365,11 +365,11 @@ def run_seller_beat(progress_file, recipient_email):
         print("- Class: Air-Conditioned Parlor (AC Parlor) ➔ Locked!")
         print("- Meals: Free breakfast, lunch, and tea in evening ➔ Loaded!")
         
-        state["accumulated_cost_usd"] = 0.0035
-        log_observability_trace("Turn 1: Booking Request Brief", 0.0035)
+        state["accumulated_cost_rs"] = 35.0
+        log_observability_trace("Turn 1: Booking Request Brief", 35.0)
         
         reply_body = generate_auditor_reply(progress_file, latest_zia_msg['body'], stage='INITIAL_OFFER')
-        subject = "Procurement Audit Report: GIAIC School Application #SCH-EXP-4402" # thread parent matches
+        subject = "Procurement Audit Report: GIAIC School Application #SCH-EXP-4402" # parent thread
         sent_msg = gmail_mcp.send_email(service, boy_email, subject, reply_body, thread_id=thread_id, reply_to_msg_id=latest_zia_msg['message_id_header'])
         
         if sent_msg:

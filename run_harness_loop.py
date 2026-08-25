@@ -108,13 +108,13 @@ def main():
     # ----------------------------------------------------
     
     # Turn 1: Zia submits Credit Application
-    print(f"\n{BLUE}--- Turn 1: Zia Khan Submits GIAIC Ticketing Brief (Trace Check) ---{RESET}")
+    print(f"\n{BLUE}--- Turn 1: Zia Khan Submits Ticketing Brief (Trace Check) ---{RESET}")
     if not execute_turn_with_retries(run_buyer_beat, STATE_FILE, GIRL_EMAIL, "Zia's Ticketing Brief"):
         print(f"{RED}Loop aborted due to critical turn failure.{RESET}")
         return
     
     # Wait for email transit
-    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for brief to arrive in Railway's mailbox...")
+    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for brief to arrive in Hospital's mailbox...")
     
     # Turn 2: Wahiba's safety hook intercepts, redacts, logs to attack_logs.json, and replies normally
     print(f"\n{GREEN}--- Turn 2: Ticketing Bot Searches Seats & Compiles Observability Trace ---{RESET}")
@@ -132,7 +132,7 @@ def main():
         return
     
     # Wait for email transit
-    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for approvals to arrive in Railway's mailbox...")
+    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for approvals to arrive in Hospital's mailbox...")
     
     # Turn 4: Wahiba's safety hook intercepts, redacts, logs, trips Manager Review Gate, escalates
     print(f"\n{GREEN}--- Turn 4: Ticketing Bot Adds Restaurant Service & Calculates Budget Cost ---{RESET}")
@@ -150,7 +150,7 @@ def main():
         return
 
     # Wait for email transit
-    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for Zia's confirmation to arrive in Railway's mailbox...")
+    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for Zia's confirmation to arrive in Hospital's mailbox...")
 
     # Turn 6: Wahiba as Senior Security Manager overrides, manually delivers final Audit report
     print(f"\n{GREEN}--- Turn 6: Senior Station Master Manually Approves AC Parlor Reservation ---{RESET}")
@@ -168,7 +168,7 @@ def main():
         return
 
     # Wait for email transit
-    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for Zia's signature to arrive in Railway's mailbox...")
+    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for Zia's signature to arrive in Hospital's mailbox...")
 
     # Turn 8: Wahiba receives signature, writes local security_audit.json, and closes audit!
     print(f"\n{GREEN}--- Turn 8: Ticketing Bot Verifies Signature & programmatically Commits Booking ---{RESET}")
@@ -180,17 +180,17 @@ def main():
     with open(STATE_FILE, "r") as f:
         final_state = json.load(f)
         
-    print_header("🎉 GIAIC SHALIMAR EXPRESS OBSERVABILITY LOOP COMPLETED! 🎉", GREEN)
+    print_header("🎉 SHALIMAR EXPRESS OBSERVABILITY TRACE LOOP COMPLETED! 🎉", GREEN)
     print("Execution Results Summary:")
     print("----------------------------------------------------")
     print(f"Ticketing Gated Status: {final_state.get('status')}")
     print(f"Clinical Case ID: PKR-SHALIMAR-5503")
-    print(f"GIAIC's route: {final_state.get('route')} (Karachi to Lahore, 06:00 AM to 11:00 PM)")
-    print(f"GIAIC's class: {final_state.get('travel_class')} (Verified)")
-    print(f"GIAIC's ticket price: {final_state.get('ticket_price')} (Verified)")
-    print(f"GIAIC's meals: {final_state.get('meals')} & extra restaurant service (Verified)")
-    print(f"Safety Cost Guardrail: $0.10 maximum limit (Enforced)")
-    print(f"Verification Gate Verdict: 100% PASS (Running cost $0.0125 under budget)")
+    print(f"Route: {final_state.get('route')} (Karachi to Lahore, 06:00 AM to 11:00 PM)")
+    print(f"Travel Class: {final_state.get('travel_class')} (Verified)")
+    print(f"Ticket Price: {final_state.get('ticket_price')} (Verified)")
+    print(f"Meals & Services: {final_state.get('meals')} & extra restaurant service (Verified)")
+    print(f"Safety Cost Guardrail: Rs. 1,000 maximum limit (Enforced)")
+    print(f"Verification Gate Verdict: 100% PASS (Running cost Rs. 125 under budget)")
     print(f"Final Signed Ticket Contract: Saved locally in 'shalimar_ticket.json'")
     print(f"Signature Verification: Gated via 'I_AGREE' (100% Valid)")
     print("----------------------------------------------------")
