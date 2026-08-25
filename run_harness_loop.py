@@ -184,7 +184,7 @@ def main():
     print("Execution Results Summary:")
     print("----------------------------------------------------")
     print(f"Ticketing Gated Status: {final_state.get('status')}")
-    print(f"Clinical Case ID: PKR-SHALIMAR-5503")
+    print(f"Booking Case ID: PKR-SHALIMAR-5503")
     print(f"Route: {final_state.get('route')} (Karachi to Lahore, 06:00 AM to 11:00 PM)")
     print(f"Travel Class: {final_state.get('travel_class')} (Verified)")
     print(f"Ticket Price: {final_state.get('ticket_price')} (Verified)")

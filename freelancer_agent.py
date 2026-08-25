@@ -91,7 +91,7 @@ def generate_auditor_reply(progress_file, incoming_body, stage):
             "You are Wahiba Kiran playing the role of the Senior Station Master.\n"
             "Zia Khan's premium ticket request for Rs. 15,000 and the extra restaurant menu service have been fully verified.\n"
             "Draft a short, professional, and friendly 2-to-3 sentence approval email.\n"
-            "State that the Shalimar Express AC Parlor seat release has passed our Verification Gate with 100% success!\n"
+            "State that the Shalimar Express AC Parlor seat release, along with your extra restaurant menu service, has passed our Verification Gate with 100% success!\n"
             "State that our safe budget checkpoint baseline has been updated on disk.\n"
             "Ask him to reply with exactly 'I_AGREE' to execute final contract closing and budget receipt download.\n"
             "Sign as Wahiba Kiran (Senior Station Master)."
