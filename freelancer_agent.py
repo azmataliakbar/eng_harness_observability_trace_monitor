@@ -338,7 +338,7 @@ def run_seller_beat(progress_file, recipient_email):
             log_observability_trace("Turn 3: Extra Restaurant Service Added", 125.0)
             
             reply_body = generate_auditor_reply(progress_file, latest_zia_msg['body'], stage='MANAGER_REVIEW_ESCALATION')
-            subject = "⚠️ Manager Review Triggered: GIAIC Shalimar Ticket paused" # matches parent subject
+            subject = "⚠️ Manager Review Triggered: Shalimar Express Ticket paused (#PKR-SHALIMAR-5503)"
             sent_msg = gmail_mcp.send_email(service, boy_email, subject, reply_body, thread_id=thread_id, reply_to_msg_id=latest_zia_msg['message_id_header'])
             
             if sent_msg:
@@ -370,7 +370,7 @@ def run_seller_beat(progress_file, recipient_email):
         log_observability_trace("Turn 1: Booking Request Brief", 35.0)
         
         reply_body = generate_auditor_reply(progress_file, latest_zia_msg['body'], stage='INITIAL_OFFER')
-        subject = "Procurement Audit Report: GIAIC School Application #SCH-EXP-4402" # parent thread
+        subject = "Shalimar Express Booking Audit Report (#PKR-SHALIMAR-5503)"
         sent_msg = gmail_mcp.send_email(service, boy_email, subject, reply_body, thread_id=thread_id, reply_to_msg_id=latest_zia_msg['message_id_header'])
         
         if sent_msg:
