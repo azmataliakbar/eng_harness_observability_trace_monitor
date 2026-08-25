@@ -78,12 +78,12 @@ def generate_auditor_reply(progress_file, incoming_body, stage):
         )
     elif stage == 'MANAGER_REVIEW_ESCALATION':
         instruction = (
-            "You are Wahiba Kiran, playing the role of GIAIC Pakistan Railway Ticketing Bot.\n"
+            "You are Wahiba Kiran, playing the role of Pakistan Railway Ticketing Bot.\n"
             "The customer Zia Khan has submitted his booking confirmation and requested extra restaurant menu service.\n"
             "Draft a short, 2-to-3 sentence formal escalation notice.\n"
             "State that Zia's AC Parlor ticketing trace for Rs. 15,000 has been logged to the 'observability_trace.json' trace database.\n"
             "State that the safety cost guardrail running cost is Rs. 125 (Guardrail Pass!).\n"
-            "State that the file has been paused and escalated to GIAIC's Senior Station Master for manual review.\n"
+            "State that the file has been paused and escalated to our Senior Station Master for manual review.\n"
             "Sign simply as Wahiba Kiran (Shalimar Express Ticketing Bot)."
         )
     elif stage == 'MANAGER_APPROVAL':
@@ -91,19 +91,19 @@ def generate_auditor_reply(progress_file, incoming_body, stage):
             "You are Wahiba Kiran playing the role of the Senior Station Master.\n"
             "Zia Khan's premium ticket request for Rs. 15,000 and the extra restaurant menu service have been fully verified.\n"
             "Draft a short, professional, and friendly 2-to-3 sentence approval email.\n"
-            "State that GIAIC School's Shalimar Express AC Parlor seat release has passed our Verification Gate with 100% success!\n"
-            "State that our safe budget checkpoint baseline has been updated.\n"
+            "State that the Shalimar Express AC Parlor seat release has passed our Verification Gate with 100% success!\n"
+            "State that our safe budget checkpoint baseline has been updated on disk.\n"
             "Ask him to reply with exactly 'I_AGREE' to execute final contract closing and budget receipt download.\n"
             "Sign as Wahiba Kiran (Senior Station Master)."
         )
     else:
         instruction = (
-            "You are Wahiba Kiran, playing the role of the B2B Pakistan Railway Ticketing Bot.\n"
+            "You are Wahiba Kiran, playing the role of the Pakistan Railway Ticketing Bot.\n"
             "The passenger Zia Khan has signed the final ticket agreement contract with his 'I_AGREE' signature token.\n"
             "Draft an enthusiastic, extremely short 2-sentence confirmation email.\n"
             "State that his AC Parlor reservation on the Shalimar Express (Karachi to Lahore, timings: 06:00 AM to 11:00 PM) has been fully booked and verified for Rs. 15,000!\n"
             "State that his pre-paid ticketing budget copy is saved locally as 'shalimar_ticket.json'.\n"
-            "Wish GIAIC's students and passengers a safe, comfortable, and successful journey. "
+            "Wish our passengers a safe, comfortable, and successful journey. "
             "Sign as Wahiba Kiran (Shalimar Express Ticketing Bot)."
         )
 
@@ -116,6 +116,7 @@ def generate_auditor_reply(progress_file, incoming_body, stage):
     CRITICAL RULES:
     - Keep the email draft short, clean, and professional.
     - Write only the body of the email. Do not include subject lines, headers, or brackets like [Your Name].
+    - NEVER use the words 'GIAIC', 'GIAIC School', 'clinical', 'clinic', 'HP', 'Booking Manager', 'Property Manager', or 'hospital' anywhere in your response or signature! WIPE them completely and refer only to Pakistan Railway, Shalimar Express, or the Senior Station Master.
     - Sign the email off simply as "Wahiba Kiran" followed by their dynamic role.
     - Output ONLY the requested text.
     """
@@ -138,7 +139,7 @@ def run_seller_beat(progress_file, recipient_email):
     history = state.get('history', [])
     
     if status == 'APPROVED_CLOSED':
-        print("Shalimar Express Ticketing Bot: GIAIC Pakistan Railway ticket has been approved, signed, and committed! No further actions.")
+        print("Shalimar Express Ticketing Bot: Pakistan Railway ticket has been approved, signed, and committed! No further actions.")
         return True
 
     if status != 'AWAITING_REPLY':
@@ -337,7 +338,7 @@ def run_seller_beat(progress_file, recipient_email):
             log_observability_trace("Turn 3: Extra Restaurant Service Added", 125.0)
             
             reply_body = generate_auditor_reply(progress_file, latest_zia_msg['body'], stage='MANAGER_REVIEW_ESCALATION')
-            subject = "⚠️ Manager Review Triggered: GIAIC Shalimar Ticket paused"
+            subject = "⚠️ Manager Review Triggered: GIAIC Shalimar Ticket paused" # matches parent subject
             sent_msg = gmail_mcp.send_email(service, boy_email, subject, reply_body, thread_id=thread_id, reply_to_msg_id=latest_zia_msg['message_id_header'])
             
             if sent_msg:

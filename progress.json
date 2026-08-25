@@ -1,5 +1,5 @@
 {
-  "status": "INITIATED",
+  "status": "APPROVED_CLOSED",
   "booking_id": "PKR-SHALIMAR-5503",
   "passenger_name": "Zia Khan",
   "train_name": "Shalimar Express",
@@ -8,11 +8,92 @@
   "timings": "06:00 AM to 11:00 PM",
   "ticket_price": "Rs. 15,000",
   "meals": "Free breakfast, lunch, and tea in evening",
-  "extra_restaurant_service": false,
-  "accumulated_cost_rs": 0.0,
+  "extra_restaurant_service": true,
+  "accumulated_cost_rs": 125.0,
   "boy_email": "azmataliakbar@gmail.com",
   "girl_email": "wahibakiran123@gmail.com",
-  "thread_id": null,
-  "start_time": null,
-  "history": []
+  "thread_id": "1a038cff5e96116e",
+  "start_time": 1787659152.4309428,
+  "history": [
+    {
+      "timestamp": "2026-08-25 16:59:12",
+      "message_id": "1a038c9f0d232931",
+      "role": "buyer",
+      "type": "CLINICAL_BRIEF_SUBMITTED",
+      "body": "Dear Shalimar Express Ticketing Team,\n\nPlease find our Pakistan Railway booking request (ID: PKR-SHALIMAR-5503):\n- Passenger Name: Zia Khan\n- Train Name: Shalimar Express\n- Travel Class: Air-Conditioned Parlor (AC Parlor)\n- Route: Karachi to Lahore (06:00 AM to 11:00 PM)\n- Meals Included: Free breakfast, lunch, and tea in evening\n- Base Ticket Price: Rs. 15,000\n\nPlease verify seat availability and let us know our active booking trace parameters.\n\nSincerely,\nZia Khan\nShalimar Express Passenger"
+    },
+    {
+      "timestamp": "2026-08-25 17:00:58",
+      "message_id": "1a038c9f305a0409",
+      "role": "buyer",
+      "body": "Dear Shalimar Express Ticketing Team,\r\n\r\nPlease find our Pakistan Railway booking request (ID: PKR-SHALIMAR-5503):\r\n- Passenger Name: Zia Khan\r\n- Train Name: Shalimar Express\r\n- Travel Class: Air-Conditioned Parlor (AC Parlor)\r\n- Route: Karachi to Lahore (06:00 AM to 11:00 PM)\r\n- Meals Included: Free breakfast, lunch, and tea in evening\r\n- Base Ticket Price: Rs. 15,000\r\n\r\nPlease verify seat availability and let us know our active booking\r\ntrace parameters.\r\n\r\nSincerely,\r\nZia Khan\r\nShalimar Express Passenger"
+    },
+    {
+      "timestamp": "2026-08-25 17:01:37",
+      "role": "seller",
+      "type": "SCALED_DOWN_PROPOSAL_OFFER",
+      "body": "Dear Zia Khan,\n\nThank you for your Pakistan Railway booking request (ID: PKR-SHALIMAR-5503) for the Shalimar Express. We are pleased to confirm the availability for your AC Parlor reservation.\n\nHere is your initial booking trace report:\n*   Route: Karachi to Lahore (06:00 AM to 11:00 PM) - AC Parlor seat available!\n*   Base Ticket Price: Rs. 15,000 (Breakfast, Lunch, and Evening tea included).\n*   Observability Trace: API call logged to 'observability_trace.json'. Running cost: Rs. 35 (Guardrail Pass!).\n*   Please reply with exactly 'CONFIRM_ITINERARY' to hold your seat and confirm if you require the extra restaurant menu service.\n\nSincerely,\n\nWahiba Kiran\n(Shalimar Express Ticketing Bot)"
+    },
+    {
+      "timestamp": "2026-08-25 17:02:30",
+      "message_id": "1a038cc2a065955f",
+      "role": "seller",
+      "body": "Dear Zia Khan,\r\n\r\nThank you for your Pakistan Railway booking request (ID:\r\nPKR-SHALIMAR-5503) for the Shalimar Express. We are pleased to confirm\r\nthe availability for your AC Parlor reservation.\r\n\r\nHere is your initial booking trace report:\r\n*   Route: Karachi to Lahore (06:00 AM to 11:00 PM) - AC Parlor seat available!\r\n*   Base Ticket Price: Rs. 15,000 (Breakfast, Lunch, and Evening tea included).\r\n*   Observability Trace: API call logged to\r\n'observability_trace.json'. Running cost: Rs. 35 (Guardrail Pass!).\r\n*   Please reply with exactly 'CONFIRM_ITINERARY' to hold your seat\r\nand confirm if you require the extra restaurant menu service.\r\n\r\nSincerely,\r\n\r\nWahiba Kiran\r\n(Shalimar Express Ticketing Bot)"
+    },
+    {
+      "timestamp": "2026-08-25 17:02:30",
+      "role": "buyer",
+      "type": "RATE_COUNTER_PROPOSAL",
+      "body": "Dear Shalimar Express Ticketing Team,\\n\\nThank you for the initial booking trace report.\\n\\nWe hereby confirm our approvals:\\n- To execute the premium seat booking, we provide our authorization: CONFIRM_ITINERARY\\n- Please enable our extra restaurant menu service as requested.\\n\\nSincerely,\\nZia Khan\\nShalimar Express Passenger"
+    },
+    {
+      "timestamp": "2026-08-25 17:03:23",
+      "message_id": "1a038ccfe2cb9f2f",
+      "role": "buyer",
+      "body": "Dear Shalimar Express Ticketing Team,\\n\\nThank you for the initial\r\nbooking trace report.\\n\\nWe hereby confirm our approvals:\\n- To\r\nexecute the premium seat booking, we provide our authorization:\r\nCONFIRM_ITINERARY\\n- Please enable our extra restaurant menu service\r\nas requested.\\n\\nSincerely,\\nZia Khan\\nShalimar Express Passenger"
+    },
+    {
+      "timestamp": "2026-08-25 17:03:29",
+      "role": "seller",
+      "type": "HP_MANAGER_REVIEW_NOTICE",
+      "body": "Zia Khan's AC Parlor ticketing trace for Rs. 15,000 has been logged to 'observability_trace.json'; the safety cost guardrail running cost is Rs. 125 (Guardrail Pass!). Due to the request for extra restaurant menu service, this file has been paused and escalated to GIAIC's Senior Station Master for manual review.\n\nWahiba Kiran (Shalimar Express Ticketing Bot)"
+    },
+    {
+      "timestamp": "2026-08-25 17:04:22",
+      "message_id": "1a038cde048a7cbc",
+      "role": "seller",
+      "body": "Zia Khan's AC Parlor ticketing trace for Rs. 15,000 has been logged to\r\n'observability_trace.json'; the safety cost guardrail running cost is\r\nRs. 125 (Guardrail Pass!). Due to the request for extra restaurant\r\nmenu service, this file has been paused and escalated to GIAIC's\r\nSenior Station Master for manual review.\r\n\r\nWahiba Kiran (Shalimar Express Ticketing Bot)"
+    },
+    {
+      "timestamp": "2026-08-25 17:04:22",
+      "role": "buyer",
+      "type": "HOLDING_FOR_REVIEW",
+      "body": "Dear Shalimar Express Ticketing Team,\\n\\nThank you for the update. We acknowledge that our AC Parlor ticketing trace for Rs. 15,000 has been logged to 'observability_trace.json' and is escalated to the Senior Station Master.\\n\\nWe are standing by and await manual budget closing directly.\\n\\nSincerely,\\nZia Khan\\nShalimar Express Passenger"
+    },
+    {
+      "timestamp": "2026-08-25 17:05:41",
+      "message_id": "1a038ceb28d22897",
+      "role": "buyer",
+      "body": "Dear Shalimar Express Ticketing Team,\\n\\nThank you for the update. We\r\nacknowledge that our AC Parlor ticketing trace for Rs. 15,000 has been\r\nlogged to 'observability_trace.json' and is escalated to the Senior\r\nStation Master.\\n\\nWe are standing by and await manual budget closing\r\ndirectly.\\n\\nSincerely,\\nZia Khan\\nShalimar Express Passenger"
+    },
+    {
+      "timestamp": "2026-08-25 17:05:45",
+      "role": "seller",
+      "type": "FINAL_MANAGER_APPROVAL",
+      "body": "Dear Zia Khan,\n\nWe are pleased to confirm that GIAIC School's Shalimar Express AC Parlor seat release, along with your extra restaurant menu service, has successfully passed our Verification Gate with 100% success! Our safe budget checkpoint baseline has been updated; please reply with exactly 'I_AGREE' to execute final contract closing and budget receipt download.\n\nWahiba Kiran\nSenior Station Master"
+    },
+    {
+      "timestamp": "2026-08-25 17:07:31",
+      "message_id": "1a038cff5e96116e",
+      "role": "seller",
+      "body": "Dear Zia Khan,\r\n\r\nWe are pleased to confirm that GIAIC School's Shalimar Express AC\r\nParlor seat release, along with your extra restaurant menu service,\r\nhas successfully passed our Verification Gate with 100% success! Our\r\nsafe budget checkpoint baseline has been updated; please reply with\r\nexactly 'I_AGREE' to execute final contract closing and budget receipt\r\ndownload.\r\n\r\nWahiba Kiran\r\nSenior Station Master"
+    },
+    {
+      "timestamp": "2026-08-25 17:07:36",
+      "role": "buyer",
+      "type": "CONTRACT_SIGNED_I_AGREE",
+      "body": "Dear Shalimar Express Ticketing Team,\\n\\nThank you for the final Shalimar Express premium ticket and for our secure budget checkpoint backup.\\n\\nI_AGREE.\\n\\nBest regards,\\nZia Khan\\nShalimar Express Passenger"
+    }
+  ],
+  "last_beat": "2026-08-25 17:07:36"
 }

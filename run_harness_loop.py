@@ -114,7 +114,7 @@ def main():
         return
     
     # Wait for email transit
-    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for brief to arrive in Hospital's mailbox...")
+    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for brief to arrive in Railway's mailbox...")
     
     # Turn 2: Wahiba's safety hook intercepts, redacts, logs to attack_logs.json, and replies normally
     print(f"\n{GREEN}--- Turn 2: Ticketing Bot Searches Seats & Compiles Observability Trace ---{RESET}")
@@ -132,7 +132,7 @@ def main():
         return
     
     # Wait for email transit
-    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for approvals to arrive in Hospital's mailbox...")
+    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for approvals to arrive in Railway's mailbox...")
     
     # Turn 4: Wahiba's safety hook intercepts, redacts, logs, trips Manager Review Gate, escalates
     print(f"\n{GREEN}--- Turn 4: Ticketing Bot Adds Restaurant Service & Calculates Budget Cost ---{RESET}")
@@ -150,7 +150,7 @@ def main():
         return
 
     # Wait for email transit
-    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for Zia's confirmation to arrive in Hospital's mailbox...")
+    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for Zia's confirmation to arrive in Railway's mailbox...")
 
     # Turn 6: Wahiba as Senior Security Manager overrides, manually delivers final Audit report
     print(f"\n{GREEN}--- Turn 6: Senior Station Master Manually Approves AC Parlor Reservation ---{RESET}")
@@ -168,7 +168,7 @@ def main():
         return
 
     # Wait for email transit
-    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for Zia's signature to arrive in Hospital's mailbox...")
+    run_countdown(EMAIL_TRANSIT_DELAY, "Waiting for Zia's signature to arrive in Railway's mailbox...")
 
     # Turn 8: Wahiba receives signature, writes local security_audit.json, and closes audit!
     print(f"\n{GREEN}--- Turn 8: Ticketing Bot Verifies Signature & programmatically Commits Booking ---{RESET}")

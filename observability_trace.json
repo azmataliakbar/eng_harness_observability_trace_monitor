@@ -1,16 +1,16 @@
 [
   {
-    "timestamp": "2026-08-25 16:20:52",
+    "timestamp": "2026-08-25 17:00:58",
     "transaction_step": "Turn 1: Booking Request Brief",
-    "api_run_cost_usd": 0.0035,
-    "budget_limit_usd": 0.1,
+    "api_run_cost_rs": 35.0,
+    "budget_limit_rs": 1000.0,
     "verdict": "Under Safe Guardrail (Allowed)"
   },
   {
-    "timestamp": "2026-08-25 16:23:14",
+    "timestamp": "2026-08-25 17:03:23",
     "transaction_step": "Turn 3: Extra Restaurant Service Added",
-    "api_run_cost_usd": 0.0125,
-    "budget_limit_usd": 0.1,
+    "api_run_cost_rs": 125.0,
+    "budget_limit_rs": 1000.0,
     "verdict": "Under Safe Guardrail (Allowed)"
   }
 ]
